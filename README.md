@@ -1,4 +1,4 @@
-# BTHome Logger
+# BTHome Logger In Fahrenheit
 
 **BTHome Logger** is a lightweight Android application for receiving and
 displaying live data from Bluetooth Low Energy (BLE) sensors that broadcast
