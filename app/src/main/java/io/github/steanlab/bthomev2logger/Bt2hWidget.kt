@@ -125,11 +125,13 @@ private fun WidgetSensorRow(
                 modifier = GlanceModifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // [MODIFIED - C to F] Convert widget temperature from Celsius to Fahrenheit and display °F
+                val tempF = (sensor.temperature * 1.8f) + 32.0f
                 Text(
                     text = String.format(
                         Locale.getDefault(),
-                        "%.1f °C",
-                        sensor.temperature
+                        "%.1f °F",
+                        tempF
                     ),
                     style = TextStyle(
                         color = mainColor,
