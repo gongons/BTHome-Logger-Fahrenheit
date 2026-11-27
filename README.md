@@ -1,4 +1,6 @@
 # BTHome Logger In Fahrenheit
+Note: Forked from steanlab/BTHome-Logger. The original app hardcoded Celsius (°C); this version converts and hardcodes temperature values and labels to Fahrenheit (°F) rather than adding a configurable setting.
+
 
 **BTHome Logger** is a lightweight Android application for receiving and
 displaying live data from Bluetooth Low Energy (BLE) sensors that broadcast
