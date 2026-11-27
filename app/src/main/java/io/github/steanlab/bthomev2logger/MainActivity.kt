@@ -696,16 +696,22 @@ class MainActivity : ComponentActivity() {
                 macAddress = macAddress
             )
 
+            // [MODIFIED - C to F] Convert parsed Celsius temperature to Fahrenheit before logging
+            // [MODIFIED - C to F] Add 'f' to 1.8f and 32.0f so tempF is a Float? matching logToFile
+            val tempF = parsedTemperature?.let { (it * 1.8f) + 32.0f }
+            
             logToFile(
                 bthomeVersion = bthomeVersion,
                 mac = macAddress,
-                temp = parsedTemperature,
+                // [MODIFIED - C to F] Pass Fahrenheit value instead of parsedTemperature (Celsius)
+                temp = tempF,
                 hum = parsedHumidity,
                 batteryPercent = parsedBattery,
                 voltageValue = parsedVoltage,
                 signalStrength = signalStrength,
                 payloadHex = payloadHex
             )
+            
         } else if (parserDiagnostic != null) {
             diagnosticText = parserDiagnostic
             scanStatus = diagnosticText
@@ -819,8 +825,9 @@ class MainActivity : ComponentActivity() {
                 Locale.getDefault()
             ).format(Date())
 
+            // [MODIFIED - C to F] temp is already converted to Fahrenheit before logToFile; update label to °F
             val temperatureText = temp?.let {
-                String.format(Locale.US, "%.2f °C", it)
+                String.format(Locale.US, "%.2f °F", it)
             } ?: "n/a"
 
             val humidityText = hum?.let {
@@ -1022,10 +1029,13 @@ private fun SelectedSensorScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            // [MODIFIED - C to F] Convert displayed temperature from Celsius to Fahrenheit and update both labels to °F
+            // [MODIFIED - C to F] Convert Celsius value 'it' to Fahrenheit 'tempF' before formatting
             Text(
                 text = temperature?.let {
-                    String.format(Locale.getDefault(), "%.1f °C", it)
-                } ?: "— °C",
+                    val tempF = (it * 1.8f) + 32.0f
+                    String.format(Locale.getDefault(), "%.1f °F", tempF)
+                } ?: "— °F",
                 fontSize = 58.sp,
                 fontWeight = FontWeight.Black,
                 color = Color(0xFFE91E63)
